@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>탠덤 4셀 지그 T4C 조립 순서</title><style>body{font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.65;color:#1b1b1b;background:#fff;margin:0}
+main{max-width:860px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:1.45rem;line-height:1.3}h2{font-size:1.22rem;margin-top:2.2em;padding-top:.5em;border-top:2px solid #222}h3{font-size:1.05rem;margin-top:1.6em;background:#f1f3f5;padding:6px 10px;border-left:4px solid #b3261e}
+img{max-width:100%;height:auto;display:block;margin:10px auto;border:1px solid #ddd;background:#fff}
+em{color:#555;font-size:.92rem}
+.tw{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;font-size:.9rem;min-width:520px}th,td{border:1px solid #c9c9c9;padding:5px 8px;vertical-align:top;text-align:left}th{background:#f1f3f5}
+a{color:#0b57d0}code{background:#f1f3f5;padding:1px 4px;border-radius:3px;font-size:.9em}
+@media (prefers-color-scheme:dark){body{background:#16181b;color:#e6e6e6}h2{border-color:#bbb}h3,th,code{background:#262a2f}th,td{border-color:#444}em{color:#aaa}a{color:#8ab4f8}img{border-color:#444}}</style></head><body><main>
+<h1>탠덤 4셀 지그 T4C 조립 순서 (2026-12-03)</h1>
+<blockquote>
+<p>이 문서는 KIER 탠덤 웨이퍼 4장을 한 번에 누르는 <strong>탠덤 4셀 지그 T4C</strong>(아래 판 O9C_T4C_LOW + 뚜껑 판 O9C_T4C_LID 한 장 + 출력 몸체·바닥판·손잡이)의 조립 순서다. 1셀 지그 T2P-L3 조립 순서(<a href="https://donghyeonlee98.github.io/o9c-jig-3d/t2p-assembly/">페이지</a>)와 같은 방식으로 썼다.</p>
+</blockquote>
+<div style="border:2px solid #b3261e;padding:8px 12px;margin:12px 0">
+<p><strong>아직 한 번도 조립해 보지 않았다.</strong> 기판(Y54·Y55·Y56)은 12/01에 왔고, 몸체·바닥판·손잡이는 아직 출력하지 않았다. 숫자는 12/01 CAD(<code>build_t4c_cad_261201.py</code>)와 설계 문서에서 가져왔다. 몸체는 12/01에 T2P r2c-30에서 확인된 방식으로 0.20 낮췄다(뒷핀 눌림 0.35 → 0.55). 새로 계산한 값은 '(계산)', 자료에서 확인하지 못한 값은 '미확인'이라고 적었다.</p>
+</div>
+<p>바로 가기: <a href="#a-overview">한눈에 보기</a> · <a href="#a-parts">부품 목록</a> · <a href="#a-pins">스프링 핀 40개</a> · <a href="#a-stack">쌓이는 높이</a> · <a href="#a-tools">공구</a> · <a href="#a-axes">방향 약속</a> · <a href="#s-first">0. 받으면 먼저</a> · <a href="#s-lower">1. 아래 판</a> · <a href="#s-lid">2. 뚜껑 판</a> · <a href="#s-body">3. 바닥판과 몸체</a> · <a href="#s-sample">4. 웨이퍼와 뚜껑</a> · <a href="#s-disassembly">분해</a> · <a href="#s-ops">쓸 때 주의</a> · <a href="#s-measure">조립 전 실측</a> · <a href="#s-assumed">가정</a> · <a href="#s-conflict">어긋난 곳</a> · <a href="#s-src">근거</a></p>
+<p><a id="a-overview"></a></p>
+<h2>한눈에 보기</h2>
+<p><strong>이 지그가 하는 일.</strong> KIER 탠덤 웨이퍼(25 × 25 × 0.30 mm) 4장을 2 × 2(간격 31 mm)로 몸체 주머니에 넣는다. 뚜껑 PCB 한 장을 맞춤핀 2개에 맞춰 내리고 가운데 손잡이 하나로 조인다. 웨이퍼마다 뒷면은 아래 판의 스프링 핀 4개, 앞면은 뚜껑의 스프링 핀 4개가 누른다. 앞면 신호는 뚜껑 → 황동 기둥 → 연결 핀을 거쳐 아래 판으로 내려와 앞쪽 바나나 포스트 16개(자리마다 F+ F− S+ S−)로 나간다. 뚜껑이 몸체 윗면에 닿으면 멈추므로 접촉 힘은 눌림 양으로 정해진다.</p>
+<p><img alt="그림 1" src="img/f01.png" /></p>
+<p><em>그림 1. 완성된 모습(닫힘). 포스트 16개가 있는 쪽이 앞(−y)이다.</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구성</td>
+<td>바닥판(출력) → 아래 판 O9C_T4C_LOW → 몸체(출력) → 웨이퍼 4장 → 뚜껑 판 O9C_T4C_LID → 손잡이(출력, 너트 내장)</td>
+<td>출력안내 §1–3</td>
+</tr>
+<tr>
+<td>접촉</td>
+<td>자리마다 뒷핀 4(아래 판) + 앞 핀 4(뚜껑). 앞면 신호는 연결 기둥 8 → 연결 핀 8 → 아래 판</td>
+<td>18 §20-3, §20-4</td>
+</tr>
+<tr>
+<td>측정</td>
+<td>2단자 4선식. 포스트 F+·S+ = 뒷면(REAR), F−·S− = 앞면(FRONT)</td>
+<td>18 §20-3</td>
+</tr>
+<tr>
+<td>닫기</td>
+<td>손잡이 하나를 손으로 조인다. 뚜껑이 몸체 윗면(z 8.15)에 닿으면 멈춤</td>
+<td>출력안내 §3</td>
+</tr>
+<tr>
+<td>웨이퍼 바꾸기</td>
+<td>손잡이를 빼고 뚜껑을 <strong>4.9 mm 이상 수직으로</strong> 든다. 4장 모두 위에서 내려놓는다</td>
+<td>출력안내 §3</td>
+</tr>
+<tr>
+<td>빛</td>
+<td>앞: 뚜껑 십자 창, 45°에서 평균 81.5 %. 뒤: 바닥판 벌어진 창, 45°에서 평균 50.1 %</td>
+<td>18 §20-5, 출력안내 §4-10</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="그림 2" src="img/f02.png" /></p>
+<p><em>그림 2. 분해도. 위에서부터 손잡이, 뚜껑 판(앞 핀 16 + 기둥 8), 웨이퍼 4장, 몸체와 맞춤핀, 아래 판(뒷핀 16 + 연결 핀 8 + 포스트 16), 바닥판과 너트·가운데 볼트.</em></p>
+<p><a id="a-parts"></a></p>
+<h2>부품 목록</h2>
+<p>수량은 출력안내 §2와 조립 STEP(156개 부품)에서 센 것이다. 오른쪽 열은 구매 목록(<code>_구매/구매품_목록.csv</code>)의 주문 기록이고, 서랍에 실제로 있는지는 세지 않았다(12/01 할 일 줄).</p>
+<p><strong>판과 출력물</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>부품</th>
+<th>파일 · 품번</th>
+<th style="text-align: right;">수</th>
+<th>겉치수 (mm)</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>아래 판 PCB</td>
+<td>O9C_T4C_LOW, 검정, ENIG</td>
+<td style="text-align: right;">1</td>
+<td>184.4 × 137.0 × 1.6</td>
+<td>12/01 도착</td>
+</tr>
+<tr>
+<td>뚜껑 판 PCB</td>
+<td>O9C_T4C_LID, 검정, ENIG</td>
+<td style="text-align: right;">1 (+ 여분 1)</td>
+<td>74 × 74 × 1.6</td>
+<td>12/01 도착</td>
+</tr>
+<tr>
+<td>몸체</td>
+<td><code>T4C_body_261201.stl</code></td>
+<td style="text-align: right;">1</td>
+<td>86.8 × 86.8 × 8.15</td>
+<td>출력 전</td>
+</tr>
+<tr>
+<td>바닥판</td>
+<td><code>T4C_base_261201.stl</code></td>
+<td style="text-align: right;">1</td>
+<td>194.4 × 147.0 × 8.0</td>
+<td>출력 전</td>
+</tr>
+<tr>
+<td>손잡이</td>
+<td><code>T4C_handle_261201.stl</code></td>
+<td style="text-align: right;">1</td>
+<td>Ø12 × 7.0</td>
+<td>출력 전</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>출력 조건(T2P 확정값을 따름): Bambu X2D, <strong>PLA Basic 검정</strong>, 0.16 mm, 벽 4, 지지대 없음. 출력안내에는 PETG-CF로 적혀 있지만 <strong>탄소 섬유 든 필라멘트는 쓰지 않는다</strong>(핀 사이로 전류가 샌다, T2P 11/06 검토). <a href="#s-conflict">어긋난 곳</a> 1번.</li>
+<li>놓는 방향: 몸체는 PCB에 닿는 아랫면, 바닥판은 너트 자리가 있는 아랫면, 손잡이는 뚜껑에 닿는 면을 베드에 둔다. 지지대는 필요 없다. 바닥판은 브림을 권한다(출력안내 §1).</li>
+<li>시간 어림: 몸체 약 1.5 h, 바닥판 약 8 h, 손잡이 약 0.3 h(부피 비율 어림, 슬라이서로 다시 본다).</li>
+</ul>
+<p><strong>규격품(한 벌 몫)</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>부품</th>
+<th>품번</th>
+<th style="text-align: right;">수</th>
+<th>쓰는 곳</th>
+<th>주문 기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>스프링 핀</td>
+<td>Mill-Max 0906-1-15-20-75-14-11-0</td>
+<td style="text-align: right;"><strong>40</strong></td>
+<td>뒷핀 16 + 연결 핀 8(아래 판), 앞 핀 16(뚜껑)</td>
+<td>P0096 ×100, P0613 ×50</td>
+</tr>
+<tr>
+<td>황동 기둥 M3 암-암 4 mm, 니켈 도금</td>
+<td>Harwin R30-1000402</td>
+<td style="text-align: right;">8</td>
+<td>뚜껑 아랫면</td>
+<td>P0298 ×10, P0344 ×30 (도착 미확인)</td>
+</tr>
+<tr>
+<td>평와셔 M3 × 0.5</td>
+<td>미스미 SPWF3</td>
+<td style="text-align: right;">8</td>
+<td>기둥과 뚜껑 사이</td>
+<td>P0424·P0425</td>
+</tr>
+<tr>
+<td>기둥 나사</td>
+<td>미스미 SCB3-6 (설계는 M3 × 4, 산 적 없음)</td>
+<td style="text-align: right;">8</td>
+<td>뚜껑 윗면 → 기둥</td>
+<td>P0375·P0376</td>
+</tr>
+<tr>
+<td>가운데 볼트 M3 × 20 <strong>외육각 머리</strong></td>
+<td>디바이스마트 10915483 (스텐)</td>
+<td style="text-align: right;">1</td>
+<td>바닥판 아랫면 → 위로</td>
+<td>P0278 ×10 (도착 미확인)</td>
+</tr>
+<tr>
+<td>육각 너트 M3</td>
+<td>미스미 SLBNR3</td>
+<td style="text-align: right;">9</td>
+<td>손잡이 1 + 귀 볼트 4 + 모서리 볼트 4</td>
+<td>P0414–P0416</td>
+</tr>
+<tr>
+<td>귀 볼트 M3 × 12</td>
+<td>미스미 SCB3-12 (스텐)</td>
+<td style="text-align: right;">4</td>
+<td>몸체 귀 → PCB → 바닥판</td>
+<td>P0361·P0362</td>
+</tr>
+<tr>
+<td>모서리 볼트 M3 × 10 나일론</td>
+<td>엘레파츠 4244312</td>
+<td style="text-align: right;">4</td>
+<td>PCB 모서리 → 바닥판</td>
+<td>P0300</td>
+</tr>
+<tr>
+<td>나일론 와셔 M3 검정 Ø7 × 0.5</td>
+<td>에스코 EA949ZB-3</td>
+<td style="text-align: right;">8</td>
+<td>모서리 볼트에 2장씩</td>
+<td>P0332</td>
+</tr>
+<tr>
+<td>맞춤핀 Ø2 × 10</td>
+<td>미스미 MS2-10</td>
+<td style="text-align: right;">2</td>
+<td>몸체에 눌러 박음</td>
+<td>P0619</td>
+</tr>
+<tr>
+<td>바나나 포스트(패널 잭)</td>
+<td>구미단자 JB-601 빨강·검정</td>
+<td style="text-align: right;">16</td>
+<td>아래 판 앞쪽</td>
+<td>P0535–P0541</td>
+</tr>
+<tr>
+<td>고무발</td>
+<td>3M SJ-5303</td>
+<td style="text-align: right;">4</td>
+<td>바닥판 아랫면</td>
+<td>P0241</td>
+</tr>
+<tr>
+<td>핀헤더 1×8, 1×9 (2.54)</td>
+<td>—</td>
+<td style="text-align: right;">선택</td>
+<td>예비 선, NTC 선</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>인서트 0개, 자석 0개, 자리별 조임 나사 0개다.</li>
+<li><strong>NTC 0603(Murata NCP18XH103F03RB) 4개는 달지 않는다</strong>(11/22 결정, 12/01 기록). 자리만 비워 둔다.</li>
+<li>기둥 나사는 설계가 M3 × 4지만 산 적이 없어 T2P-L3처럼 보유 SCB3-6을 쓴다. 두께 합은 <a href="#st08">8번</a>에 있다.</li>
+</ul>
+<p><a id="a-pins"></a></p>
+<h2>스프링 핀 40개: 어느 판, 어느 자리</h2>
+<p>좌표는 배열 가운데가 원점이고(아래 <a href="#a-axes">방향 약속</a>), 자리 중심은 1 (−15.5, −15.5), 2 (15.5, −15.5), 3 (−15.5, 15.5), 4 (15.5, 15.5)다. 핀은 자리 중심에서 (±6.45, ±6.45)에 선다(KIER 측정 마스크 구멍 위치).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>판</th>
+<th>이름</th>
+<th style="text-align: right;">자리마다</th>
+<th style="text-align: right;">합</th>
+<th>넷</th>
+<th>핀 끝이 닿는 곳</th>
+<th>눌림</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>아래 판</td>
+<td>뒷핀 RP1–RP4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+<td>RP1·RP2 = REAR_F, RP3·RP4 = REAR_S</td>
+<td>웨이퍼 뒷면</td>
+<td>0.55</td>
+</tr>
+<tr>
+<td>뚜껑 판</td>
+<td>앞 핀 FP1–FP4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">16</td>
+<td>FP1·FP2 = FRONT_F, FP3·FP4 = FRONT_S</td>
+<td>웨이퍼 앞면 Ag 패드</td>
+<td>0.60</td>
+</tr>
+<tr>
+<td>아래 판</td>
+<td>연결 핀 LK1–LK8</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td>자리마다 FRONT_F 1, FRONT_S 1</td>
+<td>황동 기둥 아랫면 고리</td>
+<td>0.85</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>자리 1의 뒷핀: RP1 (−9.05, −9.05), RP2 (−21.95, −21.95) = REAR_F, RP3 (−21.95, −9.05), RP4 (−9.05, −21.95) = REAR_S. 대각선끼리 같은 넷이다. 다른 자리도 같은 꼴이다.</li>
+<li>연결 핀: LK1 (−35.1, −15.5) 자리 1 F, LK2 (−15.5, −35.1) 자리 1 S, LK3 (35.1, −15.5) 2 F, LK4 (15.5, −35.1) 2 S, LK5 (−35.1, 15.5) 3 F, LK6 (−15.5, 35.1) 3 S, LK7 (35.1, 15.5) 4 F, LK8 (15.5, 35.1) 4 S.</li>
+<li>구멍은 모두 Ø0.55(완성 구멍)다. 꼬리 Ø0.432라 반지름으로 0.06 남는다. 1셀 판의 Ø1.0보다 잘 선다.</li>
+<li>핀 Mill-Max 0906-1의 행정은 1.4다. 눌림 0.55–0.85는 그 안이다.</li>
+</ul>
+<p><a id="a-stack"></a></p>
+<h2>쌓이는 높이 (CAD, 12/01 판)</h2>
+<p>z = 0은 아래 판 윗면이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>높이 z</th>
+<th>무엇</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−1.6</td>
+<td>아래 판 아랫면 = 바닥판 윗면</td>
+</tr>
+<tr>
+<td>3.95</td>
+<td>몸체 받침 턱 = 웨이퍼 아랫면</td>
+</tr>
+<tr>
+<td>4.25</td>
+<td>웨이퍼 윗면</td>
+</tr>
+<tr>
+<td>3.65</td>
+<td>기둥 아랫면(뚜껑 아랫면 8.15 − 와셔 0.5 − 기둥 4.0)</td>
+</tr>
+<tr>
+<td>4.5</td>
+<td>스프링 핀 자유 끝(판 위)</td>
+</tr>
+<tr>
+<td>8.15</td>
+<td>몸체 윗면 = 뚜껑 판 아랫면(멈춤 면)</td>
+</tr>
+<tr>
+<td>9.75</td>
+<td>뚜껑 판 윗면</td>
+</tr>
+</tbody>
+</table></div>
+<p>눌림(계산): 뒷핀 4.5 − 3.95 = <strong>0.55</strong>, 앞 핀 4.25 − (8.15 − 4.5) = <strong>0.60</strong>, 연결 핀 4.5 − 3.65 = <strong>0.85</strong>. CAD에서 다시 읽은 값(<code>dims_cad.json</code>)과 같다.</p>
+<p><img alt="그림 15" src="img/f15.png" /></p>
+<p><em>그림 15. 자리 1을 자른 단면. 위: 뒷핀과 앞 핀이 웨이퍼를 사이에 둔 줄(y −9.05). 아래: 연결 핀 → 황동 기둥 → 와셔 → 나사(y −15.5). CAD의 나사는 M3 × 4이고, 실제로는 SCB3-6을 쓴다(<a href="#st08">6번</a>).</em></p>
+<p><a id="a-tools"></a></p>
+<h2>필요한 공구</h2>
+<ul>
+<li>육각 렌치 2.5(M3 렌치볼트), 스패너 5.5(M3 너트·육각 볼트), 스패너 약 9.3(JB-601 너트, 11/13 실측)</li>
+<li>인두, 실납(0.38 mm 권장), 플럭스, IPA와 붓. 아세톤은 쓰지 않는다.</li>
+<li>핀셋, 마스킹 테이프, 버니어, 핸드 리머 2.0~2.3</li>
+<li>멀티미터(도통·저항)</li>
+<li>진공 펜(웨이퍼 넣기)</li>
+<li>필러 게이지 0.05 단위(눌림 확인)</li>
+</ul>
+<p><a id="a-axes"></a></p>
+<h2>방향 약속</h2>
+<ul>
+<li>CAD 좌표다. x 오른쪽, y 위(뒤쪽), <strong>배열 가운데 = 원점</strong>, 아래 판 윗면 = z 0. 아래 판은 x ±92.2, y −92.5 ~ 44.5다.</li>
+<li><strong>앞(−y) = 포스트 16개가 있는 쪽</strong>(사람이 앉는 쪽).</li>
+<li>자리 번호: 앞 왼쪽 1, 앞 오른쪽 2, 뒤 왼쪽 3, 뒤 오른쪽 4. 몸체 윗면에 1–4가 새겨져 있다(뚜껑을 열어야 보인다).</li>
+<li>웨이퍼의 깎인 모서리(3 mm)는 자리마다 (+x, +y), 곧 뒤 오른쪽이다. 주머니 모서리도 그 모양이다(키).</li>
+<li>맞춤핀 D1 (−31, −31)은 둥근 구멍, D2 (31, 26)은 뚜껑 쪽이 긴 구멍이다. 둘이 일부러 비대칭이라 뚜껑을 180° 돌리면 들어가지 않는다.</li>
+<li>포스트 줄: 앞 줄 y −60.5(F+, F−), 뒷 줄 y −80.5(S+, S−). 자리 1 J1–J4 (x −80.1, −61.05), 자리 2 J5–J8 (−33.05, −14.0), 자리 3 J9–J12 (14.0, 33.05), 자리 4 J13–J16 (61.05, 80.1). 왼쪽 열이 +(REAR), 오른쪽 열이 −(FRONT)이다.</li>
+</ul>
+<p><a id="s-first"></a></p>
+<h2>0. 받으면 먼저</h2>
+<h3>0번 판 확인과 출력</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 아래 판 O9C_T4C_LOW 1장, 뚜껑 판 O9C_T4C_LID 1장. 버니어.</li>
+<li>외곽을 잰다: 아래 판 184.4 × 137.0, 뚜껑 판 74 × 74. 크면 작업 띠(V컷)가 붙은 것이니 꺾어 떼고 줄로 다듬는다.</li>
+<li>핀 구멍(Ø0.55)이 막히지 않았는지 보고, 핀 1개를 꽂아 본다. 안 들어가면 멈추고 알린다.</li>
+<li>몸체·바닥판·손잡이를 출력한다(<a href="#a-parts">부품 목록</a>의 조건). 바닥판이 8 h로 가장 길다.</li>
+</ul>
+<p><a id="s-lower"></a></p>
+<h2>1. 아래 판(O9C_T4C_LOW) 납땜 (1 ~ 4번)</h2>
+<p>책상에서 한다. 판을 바닥판에 올리기 전에 끝낸다(아랫면 납땜 자리를 바닥판이 덮는다).</p>
+<h3>1번 뒷핀 16개</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 스프링 핀 0906-1 ×16 (RP1–RP4 × 자리 4). 순서: 판 윗면에서 꽂는다(칼라가 윗면 패드 Ø2.3에 앉음) → 판을 뒤집어 아랫면 패드(Ø1.6)에서 납땜.</li>
+</ul>
+<p><img alt="그림 3" src="img/f03.png" /></p>
+<p><em>그림 3. 아래 판에 들어가는 핀. 자리마다 가운데 십자 창 둘레 4개가 뒷핀, 주머니 바깥 8개가 연결 핀이다.</em></p>
+<ul>
+<li>판을 뒤집을 때 핀이 빠지지 않게 마스킹 테이프로 윗면을 덮는다. 한 자리에서 한 핀을 먼저 붙이고 곧게 섰는지 본 뒤 나머지를 한다. 한 곳당 2 ~ 3초.</li>
+<li>창 가장자리까지 구리 간격이 0.35뿐이다. 납이 창 쪽으로 흐르지 않게 조금만 쓴다.</li>
+<li>확인: 16개가 같은 높이(판 위 4.5)로 곧게 섰는가.</li>
+</ul>
+<h3>2번 연결 핀 8개</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 같은 스프링 핀 ×8 (LK1–LK8). 자리와 넷은 <a href="#a-pins">스프링 핀 표</a>. 1번과 같은 방법.</li>
+<li>확인: 몸체를 얹을 때 Ø3.5 구멍으로 들어가야 하므로 기울지 않았는가.</li>
+</ul>
+<h3>3번 바나나 포스트 16개</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 구미단자 JB-601 ×16. 순서: 판 윗면에서 구멍(Ø6.4)에 꽂는다 → 아랫면에서 너트를 조인다. 납땜은 없다.</li>
+</ul>
+<p><img alt="그림 4" src="img/f04.png" /></p>
+<p><em>그림 4. 아래 판 윗면과 납땜면. 포스트는 자리마다 앞 줄 F+ F−, 뒷 줄 S+ S−다. 렌더에서는 포스트를 모두 빨강으로 그렸다.</em></p>
+<ul>
+<li>색은 제안이다: <strong>+ 열(F+, S+ = REAR) 빨강, − 열(F−, S− = FRONT) 검정</strong>. 실크의 이름을 따라 꽂는다. 1셀 T2P와 색 약속이 다르면 같은 쪽으로 맞춘다(미확인).</li>
+<li>JB-601은 패널 잭이다(나사 기둥 + 빨간 절연 부싱 2개 + 납땜 러그 + 너트, 11/13 실물 사진). 너트가 바닥판 주머니(깊이 6.5) 안에 들어가는지는 미확인이다.</li>
+<li>포스트마다 옆에 예비 납땜 패드 W1–W16(Ø2.0)이 있다. 바나나를 안 쓰고 선을 납땜할 때만 쓴다.</li>
+</ul>
+<h3>4번 헤더 (선택)와 저항 확인</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> (선택) 핀헤더 1×8 (y −50, 앞면 예비 선), 1×9 (x −47.05, NTC 선). NTC를 달지 않았으므로 1×9는 비워 둔다.</li>
+<li>멀티미터로 확인한다. 스프링 핀 끝에는 살짝만 댄다.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>재는 곳 (자리 1 예)</th>
+<th>정상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1 (F+) ↔ RP1, RP2</td>
+<td>도통 (REAR_F)</td>
+</tr>
+<tr>
+<td>J3 (S+) ↔ RP3, RP4</td>
+<td>도통 (REAR_S)</td>
+</tr>
+<tr>
+<td>J2 (F−) ↔ LK1</td>
+<td>도통 (FRONT_F)</td>
+</tr>
+<tr>
+<td>J4 (S−) ↔ LK2</td>
+<td>도통 (FRONT_S)</td>
+</tr>
+<tr>
+<td>J1 ↔ J2 ↔ J3 ↔ J4 서로, 다른 자리 포스트끼리</td>
+<td>끊김</td>
+</tr>
+</tbody>
+</table></div>
+<p>자리 2–4도 같은 꼴(J5–J8 ↔ 자리 2, J9–J12 ↔ 자리 3, J13–J16 ↔ 자리 4)로 16줄을 다 본다. 이어지면 안 되는 곳이 이어져 있으면 IPA와 붓으로 아랫면을 닦는다.</p>
+<p><a id="s-lid"></a></p>
+<h2>2. 뚜껑 판(O9C_T4C_LID) 납땜과 기둥 (5 ~ 7번)</h2>
+<h3>5번 앞 핀 16개</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 스프링 핀 ×16 (FP1–FP4 × 자리 4). 순서: 칼라가 <strong>뚜껑 아랫면</strong> 패드(Ø2.3)에 앉게 아래에서 꽂는다 → 꼬리가 윗면으로 나온다 → 윗면 패드(Ø1.6)에서 납땜.</li>
+</ul>
+<p><img alt="그림 5" src="img/f05.png" /></p>
+<p><em>그림 5. 뚜껑 판 아랫면. 십자 창마다 앞 핀 4개가 아래로 매달리고, 둘레에 황동 기둥 8개가 선다.</em></p>
+<ul>
+<li>창 둘레 구리 원판(반경 1.45)과 창 가장자리 간격이 0.30이다. 납을 조금만 쓴다.</li>
+<li>확인: 16개가 같은 길이로 곧게 아래를 향하는가(아랫면에서 4.5).</li>
+</ul>
+<p><a id="st08"></a></p>
+<h3>6번 황동 기둥 8개</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 황동 기둥 R30-1000402 ×8, 와셔 SPWF3 ×8, 나사 SCB3-6 ×8. 끼우는 순서(아래에서 위로): 기둥 → SPWF3 1장 → 뚜껑 판 → SCB3-6(뚜껑 윗면에서 내려 기둥 암나사에 건다).</li>
+</ul>
+<p><img alt="그림 6" src="img/f06.png" /></p>
+<p><em>그림 6. 기구 부품(황동 기둥, 와셔, 나사, 볼트, 너트, 맞춤핀)과 외형 치수. 기둥 한 곳이 쌓이는 모습은 그림 15 아래쪽에 있다.</em></p>
+<ul>
+<li>자리: (±33, ±15.5), (±15.5, ±33), 변마다 2개.</li>
+<li><strong>두께 합(계산):</strong> 기둥 4.0 + 와셔 0.5 + 뚜껑 1.6 = 6.1, SCB3-6 나사부 6.0. 나사가 기둥 속 3.9 물리고 끝은 기둥 아랫면보다 0.1 안쪽이다. 연결 핀은 기둥 축에서 2.1 비켜 아랫면 고리에 닿으므로 나사 끝과 상관없다. <strong>와셔는 1장만</strong> 넣는다(2장이면 기둥 아랫면이 0.5 내려가 연결 핀 눌림이 1.35가 된다(계산)).</li>
+<li>전기 길: 앞 핀 → 뚜껑 판 → 도금 구멍 → 아랫면 고리 → 와셔 → 기둥 → 연결 핀 → 아래 판. 그래서 기둥과 와셔가 판에 꼭 닿게 조인다. 토크 값은 없다(미확인). 흔들리지 않을 만큼만 조인다.</li>
+<li>R30-3000402(수-암)와 헷갈리지 않는다. 암-암은 양 끝이 다 구멍이다.</li>
+</ul>
+<h3>7번 뚜껑 판 확인</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>재는 곳 (자리 1 예)</th>
+<th>정상</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP1, FP2 ↔ 기둥 LK1 (−33, −15.5)</td>
+<td>도통 (FRONT_F)</td>
+</tr>
+<tr>
+<td>FP3, FP4 ↔ 기둥 LK2 (−15.5, −33)</td>
+<td>도통 (FRONT_S)</td>
+</tr>
+<tr>
+<td>자리 1 기둥 ↔ 다른 자리 기둥</td>
+<td>끊김</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="s-body"></a></p>
+<h2>3. 바닥판과 몸체 (8 ~ 12번)</h2>
+<h3>8번 출력물 점검</h3>
+<ul>
+<li>몸체: 86.8 × 86.8 × 8.15. 윗면(뚜껑 멈춤 면)이 평평한가. 주머니 4개에 웨이퍼(25.0)가 들어가는가. 받침 턱은 z 3.95.</li>
+<li>맞춤핀 구멍 Ø2.30, 연결 핀 구멍 Ø3.5, 기둥 구멍 Ø6.6(와셔 자리 Ø7.4 × 0.8)이 막히지 않았는가.</li>
+<li>바닥판: 아랫면 육각 자리 9곳에 너트·볼트 머리가 들어가는가(가운데는 볼트 머리 자리, 맞변 5.9 × 깊이 2.6).</li>
+<li>손잡이: 위쪽 육각 자리(맞변 5.7)에 M3 너트가 눌러 들어가는가. 헐거우면 순간접착제 한 방울, 안 들어가면 너트 쪽을 인두로 살짝 데워 밀어 넣는다(제안).</li>
+<li>새긴 글자(자리 번호, D1·D2)가 읽히는지 본다. 안 읽히면 펜으로 쓴다.</li>
+</ul>
+<h3>9번 바닥판 아랫면에 너트 8개와 가운데 볼트</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 육각 너트 SLBNR3 ×8, 가운데 볼트 M3 × 20 외육각 머리 ×1. 바닥판을 뒤집어 놓는다.</li>
+<li>귀 볼트 자리 4곳 (±38.5, 0), (0, ±38.5)과 모서리 자리 4곳 (±88, 40.5), (±88, −88.5)에 너트를 넣는다. 가운데 (0, 0)에는 너트 대신 <strong>볼트 머리</strong>를 넣는다(둥근 머리는 헛돌아서 외육각이어야 한다).</li>
+</ul>
+<p><img alt="그림 7" src="img/f07.png" /></p>
+<p><em>그림 7. 바닥판 아랫면. 너트 8개와 가운데 육각 볼트 머리.</em></p>
+<ul>
+<li>가운데 볼트는 지금 넣지 않고 11번 뒤에 아래에서 올려도 된다(출력안내 §3 순서). 판을 뒤집을 때 너트가 빠지면 테이프로 눌러 둔다.</li>
+</ul>
+<h3>10번 아래 판을 바닥판에 올리고 모서리 볼트 4개</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 나일론 볼트 M3 × 10 ×4, 나일론 와셔 Ø7 × 0.5 ×8, 9번의 너트 4개. 끼우는 순서(위에서 아래로): 볼트 머리 → 나일론 와셔 2장 → 아래 판 → 바닥판 → 너트.</li>
+</ul>
+<p><img alt="그림 8" src="img/f08.png" /></p>
+<p><em>그림 8. 바닥판 위에 아래 판. 네 모서리를 나일론 볼트로 잡는다.</em></p>
+<ul>
+<li>판 아랫면의 핀 꼬리와 포스트 너트가 바닥판 주머니에 들어가야 판이 평평하게 앉는다. 안 앉으면 멈추고 어디가 걸리는지 본다.</li>
+<li>바닥판 받침 기둥 6개(Ø6)가 판을 받친다. 기둥이 닿는 판 아랫면에 구리가 드러나 있는지는 미확인이다(출력물이라 전기는 안 통한다).</li>
+</ul>
+<h3>11번 몸체를 얹고 귀 볼트 4개</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 몸체, SCB3-12 ×4, 9번의 너트 4개. 끼우는 순서(위에서 아래로): 볼트 → 몸체 귀 → 아래 판 → 바닥판 → 너트.</li>
+</ul>
+<p><img alt="그림 9" src="img/f09.png" /></p>
+<p><em>그림 9. 몸체를 곧게 내리고 귀 4곳을 조인다.</em></p>
+<ul>
+<li>몸체를 <strong>곧게</strong> 내린다. 연결 핀 8개가 Ø3.5 구멍으로, 뒷핀 16개가 주머니 안 창으로 들어간다. 걸리면 누르지 말고 들어서 다시 맞춘다.</li>
+<li>출력물이니 과하게 조이지 않는다(토크 미확인). SCB3-12가 너트에 몇 mm 물리는지는 따로 계산하지 않았다(미대조, CAD 간섭 0만 확인됨).</li>
+<li>가운데 볼트를 아직 안 넣었으면 지금 바닥판 아래에서 올린다. 볼트가 몸체 가운데를 지나 위로 선다.</li>
+</ul>
+<h3>12번 맞춤핀 2개와 고무발</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 맞춤핀 MS2-10 ×2, 고무발 SJ-5303 ×4.</li>
+<li>맞춤핀을 몸체 D1·D2 구멍(Ø2.30)에 눌러 박는다. 빡빡하면 리머로 한 번 다듬고, 헐거우면 순간접착제를 한 방울 쓴다. MS2-15를 쓰면 뚜껑 위로 9.2 mm 나와 뚜껑을 그만큼 더 들어야 한다.</li>
+</ul>
+<p><img alt="그림 10" src="img/f10.png" /></p>
+<p><em>그림 10. 맞춤핀 D1(앞 왼쪽, 둥근 구멍)과 D2(뒤 오른쪽, 뚜껑 쪽 긴 구멍).</em></p>
+<ul>
+<li>바닥판 아랫면 네 귀퉁이에 고무발을 붙인다(너트 자리를 피해서).</li>
+</ul>
+<p><a id="s-sample"></a></p>
+<h2>4. 웨이퍼와 뚜껑 (13 ~ 16번)</h2>
+<h3>13번 웨이퍼 4장을 넣는다</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 웨이퍼 ×4(처음에는 더미), 진공 펜.</li>
+<li>자리 1–4 주머니에 위에서 내려놓는다. <strong>깎인 모서리를 뒤 오른쪽(+x, +y)</strong> 에 맞춘다. 주머니 모서리 키 때문에 거꾸로는 평평하게 앉지 않는다.</li>
+<li>웨이퍼 앞면(Ag 패드 면)이 위다.</li>
+</ul>
+<p><img alt="그림 16" src="img/f16.png" /></p>
+<p><em>그림 16. 웨이퍼 4장. 빨간 선이 깎인 모서리(+, +)다.</em></p>
+<p><img alt="그림 11" src="img/f11.png" /></p>
+<p><em>그림 11. 위에서 본 몸체. 자리 번호, 깎인 모서리 방향, 맞춤핀 D1·D2.</em></p>
+<h3>14번 뚜껑을 내린다</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 6번까지 만든 뚜껑 판.</li>
+<li>뚜껑의 D1 구멍을 앞 왼쪽 맞춤핀에, D2 긴 구멍을 뒤 오른쪽 맞춤핀에 맞춰 <strong>수직으로</strong> 내린다. 비스듬히 내리면 핀 끝이 웨이퍼를 긁는다.</li>
+<li>가운데 볼트가 뚜껑 가운데 구멍(Ø3.4)으로 나온다.</li>
+</ul>
+<p><img alt="그림 12" src="img/f12.png" /></p>
+<p><em>그림 12. 뚜껑을 맞춤핀에 맞춰 내린다.</em></p>
+<h3>15번 손잡이를 조인다</h3>
+<ul>
+<li><strong>쓰는 부품:</strong> 손잡이(너트를 넣어 둔 것).</li>
+<li>가운데 볼트에 돌려 <strong>손으로</strong> 조인다. 뚜껑이 몸체 윗면에 닿으면 손에 걸린다. 그 이상 조이지 않는다(핀 반력은 눌림이 정한다).</li>
+</ul>
+<p><img alt="그림 13" src="img/f13.png" /></p>
+<p><em>그림 13. 손잡이를 가운데 볼트에 조인다.</em></p>
+<h3>16번 확인</h3>
+<ul>
+<li>뚜껑 네 귀퉁이가 몸체 윗면에 떠 있지 않은가(필러 게이지 0.05가 안 들어가야 한다).</li>
+<li>포스트에서 잰다: 자리마다 F− ↔ S−(앞면 패드끼리), F+ ↔ S+(뒷면 패드끼리)가 웨이퍼를 통해 이어지는가. 이어지지 않으면 그 자리의 눌림이 모자란 것이다(<a href="https://donghyeonlee98.github.io/o9c-jig-3d/t2p-assembly/#a-confirmed-261127">T2P 사례</a>: 눌림 0.25에서 뒷면이 안 닿았고 0.55에서 닿았다).</li>
+<li>셀 전압 부호가 반대로 나오면 빨강·검정을 바꿔 꽂은 것이다.</li>
+<li>4선 측정: F+·F−에 전류, S+·S−에 전압. 2선이면 F+·F−만 쓰고 K2400 4선 설정을 끈다.</li>
+</ul>
+<p><a id="s-disassembly"></a></p>
+<h2>웨이퍼 바꾸기와 분해</h2>
+<p>웨이퍼만 바꿀 때:</p>
+<ol>
+<li>손잡이를 끝까지 풀어 뺀다.</li>
+<li>뚜껑을 <strong>수직으로 4.9 mm 이상</strong> 든다(닫힘에서 가운데 볼트 끝 z 13.0은 뚜껑 밑면보다 4.85, 맞춤핀 끝 z 12.5는 4.35 위에 있다. 4.9 들면 뚜껑 밑면이 z 13.05가 되어 둘 다 빠진다). 기울이면 앞 핀이 웨이퍼를 긁는다.</li>
+<li>웨이퍼를 진공 펜으로 꺼내고 새 것을 넣는다. 13번부터 다시.</li>
+</ol>
+<p><img alt="그림 14" src="img/f14.png" /></p>
+<p><em>그림 14. 열린 상태(옆에서). 뚜껑을 볼트·맞춤핀 끝보다 높이 들어야 뺄 수 있다.</em></p>
+<p>전부 분해할 때: 손잡이 → 뚜껑 → 웨이퍼 → 귀 볼트 4개 → 몸체 → 모서리 볼트 4개 → 아래 판 순서. 핀을 납땜한 판은 핀 쪽이 눌리지 않게 둔다(뚜껑은 핀이 아래로 나와 있으니 엎어 놓지 않는다).</p>
+<p><a id="s-ops"></a></p>
+<h2>쓸 때 지킬 것</h2>
+<ul>
+<li>웨이퍼는 0.30 t 전용이다. 두께 ±0.10이면 눌림도 ±0.10 바뀐다.</li>
+<li>뚜껑을 닫은 채 위에서 누르지 않는다.</li>
+<li>PLA는 55 ~ 60 °C에서 무르다. 램프 아래 오래 둘 때 온도를 본다.</li>
+<li>앞 빛은 십자 창, 뒤 빛은 바닥판 벌어진 창으로 들어온다. 바닥판 창을 곧게 하려면 CAD <code>P['base']['bevel'] = False</code>.</li>
+<li>자리 4개는 포스트로 따로 나온다. 한 자리씩 K2400에 옮겨 꽂는다(스위치 없음).</li>
+</ul>
+<p><a id="s-measure"></a></p>
+<h2>조립 전에 재야 하는 것</h2>
+<ol>
+<li><strong>서랍 수 세기</strong>(12/01 할 일): 황동 기둥 8, 외육각 M3 × 20 1, 스프링 핀 40, JB-601 16, MS2-10 2.</li>
+<li>출력 몸체 높이(8.15)와 받침 턱(3.95)을 버니어로 잰다. T2P는 r2b에서 뒷면이 안 닿았다.</li>
+<li>JB-601 너트 두께와 바닥판 주머니 깊이(6.5)가 맞는지.</li>
+<li>웨이퍼 두께(0.30 가정)와 깎인 모서리 위치(가정).</li>
+</ol>
+<p><a id="s-assumed"></a></p>
+<h2>아직 가정인 값</h2>
+<ol>
+<li>웨이퍼 뒷면 접점 ±6.45, 두께 0.30, 깎인 모서리 3 mm (+, +)는 사용자가 정한 값이고 실측이 아니다.</li>
+<li>손잡이 너트 자리 맞변 5.7(눌러 끼움 의도). 시험 출력 필요.</li>
+<li>몸체 맞춤핀 구멍 Ø2.30은 T2P PLA에서 확인된 값. PETG에서는 미확인.</li>
+<li>스프링 핀 꼬리 2.5 mm (도면 미대조), 바닥판 꼬리 주머니 깊이 4.0.</li>
+<li>바닥판 받침 기둥이 닿는 판 아랫면 구리 여부, 헤더 꼬리 홈 치수.</li>
+<li>새김 글자 크기와 읽힘.</li>
+<li>포스트 색 약속(빨강 = +)은 이 문서의 제안.</li>
+</ol>
+<p><a id="s-conflict"></a></p>
+<h2>설계 자료끼리 어긋난 곳</h2>
+<ol>
+<li><strong>재료:</strong> 출력안내 §1은 PETG-CF, T2P 확정값과 11/06 검토는 탄소 섬유 금지. 이 문서는 PLA(또는 일반 PETG)로 적었다. 사용자 확인 필요.</li>
+<li><strong>기둥 나사:</strong> 출력안내·구매목록은 M3 × 4, 산 것은 SCB3-6. 두께 합으로 SCB3-6도 맞다(6번 계산).</li>
+<li><strong>NTC:</strong> 출력안내 §2에는 NTC 4개가 있지만 11/22 결정으로 달지 않는다.</li>
+<li>출력안내 §2 표의 "와셔 SPWF3 외경 7"과 구매목록의 SPWF3 치수는 대조하지 않았다(미대조).</li>
+</ol>
+<p><a id="s-src"></a></p>
+<h2>근거와 파일</h2>
+<ul>
+<li>출력 묶음과 가정: <code>261122_T4C_탠덤4셀/출력안내.md</code> (12/01 변경 줄 포함), CAD <code>build_t4c_cad_261201.py</code>, 검사 <code>t4c_cad_check_261201.json</code>, STEP <code>T4C_assembly_261201.step</code>.</li>
+<li>PCB 좌표: <code>261112_4셀지그_PCB/t4c_coords_261122.json</code>, 설명 <code>261112_유지판_올인원/18_4셀지그_PCB.md</code> §20.</li>
+<li>부품 주문: <code>261112_유지판_올인원/21_배선_부속_구매목록.md</code> §15, <code>_구매/구매품_목록.csv</code>.</li>
+<li>T2P 실물 결과: <code>261125_탠덤T2P_스프링핀_조립순서</code> (r2c-30, 11/27).</li>
+<li>그림: <code>_AI/그림/261203-1927_T4C_조립순서/</code> (조립 STEP을 그린 CAD 렌더, 색은 구분용).</li>
+</ul>
+</main></body></html>
