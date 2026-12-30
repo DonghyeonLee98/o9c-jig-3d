@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>탠덤 지그 T2P-L3 뚜껑 핀 수리</title><style>body{font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.65;color:#1b1b1b;background:#fff;margin:0}
+main{max-width:860px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:1.45rem;line-height:1.3}h2{font-size:1.22rem;margin-top:2.2em;padding-top:.5em;border-top:2px solid #222}h3{font-size:1.05rem;margin-top:1.6em;background:#f1f3f5;padding:6px 10px;border-left:4px solid #b3261e}
+img{max-width:100%;height:auto;display:block;margin:10px auto;border:1px solid #ddd;background:#fff}
+em{color:#555;font-size:.92rem}
+.tw{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;font-size:.9rem;min-width:520px}th,td{border:1px solid #c9c9c9;padding:5px 8px;vertical-align:top;text-align:left}th{background:#f1f3f5}
+a{color:#0b57d0}code{background:#f1f3f5;padding:1px 4px;border-radius:3px;font-size:.9em}
+@media (prefers-color-scheme:dark){body{background:#16181b;color:#e6e6e6}h2{border-color:#bbb}h3,th,code{background:#262a2f}th,td{border-color:#444}em{color:#aaa}a{color:#8ab4f8}img{border-color:#444}}
+.box{border:2px solid #b3261e;padding:8px 12px;margin:12px 0}
+ol li,ul li{margin:.3em 0}
+</style></head><body><main>
+<h1>탠덤 지그 T2P-L3 뚜껑 핀 수리 (2026-12-30)</h1>
+<blockquote>
+<p>뚜껑 판(O9C_T2P_LID3)의 앞 핀 4개와 중간 핀 2개가 휘었거나 패드에서 벗어나 닿을 때 고치는 순서다. <strong>셀 자리에 출력한 정렬 블록을 넣고, 새 핀을 블록 구멍에 세우고, 뚜껑을 덮어 위에서 납땜한다.</strong> 그 뒤 더미 판과 셀을 넣어 확인한다. 지그를 처음 조립하는 순서는 <a href="../t2p-assembly/">T2P-L3 조립 순서</a>에 있다.</p>
+</blockquote>
+<div class="box">
+<p><strong>아직 실물로 해 본 적이 없는 순서다.</strong> 정렬 블록 네 개(A ~ D)는 12/29에 출력했다. 아래 숫자는 CAD 검사와 계산에서 온 값이고, 몸체 r2c-30과 뚜껑 판 O9C_T2P_LID3 기준이다. 단위는 mm다. 처음 할 때는 단계마다 있는 "확인"을 건너뛰지 않는다.</p>
+</div>
+<p>바로 가기: <a href="#overview">한눈에 보기</a> · <a href="#tools">준비물</a> · <a href="#pins">핀 자리</a> · <a href="#find">0. 고칠 핀 찾기</a> · <a href="#pick">1. 블록 고르기</a> · <a href="#solder">2. 다시 납땜</a> · <a href="#check">3. 확인</a> · <a href="#dont">하지 말 것</a> · <a href="#limits">계산값과 한계</a> · <a href="#src">근거</a></p>
+<p><a id="overview"></a></p>
+<h2>한눈에 보기</h2>
+<p><a href="img/f01.png"><img alt="그림 1" src="img/f01.png" /></a></p>
+<p><em>그림 1. 납땜 세 장면. 블록을 포켓에 넣는다 → 핀 6개를 구멍에 세운다 → 뚜껑을 덮고 위에서 납땜한다. 장면마다 큰 그림은 2번에 있다. 그림을 누르면 크게 열린다.</em></p>
+<div class="tw"><table>
+<thead><tr><th>단계</th><th>포켓에 넣는 것</th><th>하는 일</th></tr></thead>
+<tbody>
+<tr><td>0. 고칠 핀 찾기</td><td>셀 또는 더미 판</td><td>포스트 사이 저항, 패드를 하나씩 가리고 도통, 펜 자국</td></tr>
+<tr><td>1. 블록 고르기</td><td>(지그 밖에서)</td><td>A ~ D 가운데 핀이 제 무게로 끝까지 들어가고 가장 덜 흔들리는 것</td></tr>
+<tr><td>2. 다시 납땜</td><td><strong>정렬 블록</strong></td><td>핀을 세우고, 뚜껑을 덮고, 뚜껑 윗면에서 납땜</td></tr>
+<tr><td>3. 확인</td><td>더미 판, 그다음 셀</td><td>0번을 다시 하고, 셀로 전류-전압을 잰다</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>납땜할 때 포켓에는 블록만 넣는다.</strong> 셀이나 더미 판을 넣고 그 위에서 납땜하지 않는다. 판은 핀 끝을 받쳐 줄 뿐 옆으로 잡아 주지 못해서, 뚜껑 구멍(Ø1.0)과 핀 꼬리(Ø0.43) 사이의 놀음(한쪽 0.28)이 그대로 남는다.</li>
+<li>이 몸체(r2c-30)에는 뚜껑을 밀어 올리는 스프링이 없다. 손나사 2개를 끝까지 풀어 빼고 뚜껑을 손으로 곧게 들어낸다.</li>
+<li>셀이나 더미 판은 뚜껑을 들어낸 뒤 포켓에 넣고, 깎인 모서리를 몸체의 KEY 표시(뒤 오른쪽)에 맞춘다.</li>
+<li>뒷핀(아래 판)은 이 방법으로 고치지 않는다.</li>
+<li>새로 사는 부품은 없다. 핀은 사 둔 0906-1을 쓰고, 맞춤핀과 손나사는 지그에 달린 것을 쓴다.</li>
+</ul>
+<p><a id="tools"></a></p>
+<h2>준비물</h2>
+<ul>
+<li>정렬 블록 A ~ D (출력물, 26.4 × 26.4 × 5.48, 검정 PLA)</li>
+<li>새 스프링 핀 Mill-Max 0906-1-15-20-75-14-11-0: 바꿀 개수만큼. 블록을 고를 때도 이 핀 하나를 쓴다</li>
+<li>인두(끌형 팁, 350 ~ 370 °C에서 시작. 이 판에 맞는 온도인지는 확인하지 못했다), 실납, 플럭스, 납 흡입기나 솔더 윅, 에탄올 또는 IPA와 붓(아세톤은 쓰지 않는다)</li>
+<li>핀셋, 멀티미터, 버니어</li>
+<li>더미 판 O9C_T4_DUMMY (25 × 25 × 0.4), 패드에 칠할 펜, 패드를 가릴 얇은 테이프</li>
+<li>필러 게이지(0.05 단위): 눌림을 잴 때만</li>
+</ul>
+<p><a id="pins"></a></p>
+<h2>핀 자리와 이름</h2>
+<p><a href="img/f02.png"><img alt="그림 2" src="img/f02.png" /></a></p>
+<p><em>그림 2. 뚜껑 핀 6개를 위에서 본 자리. 앞은 포스트가 있는 쪽이고, 몸체 윗면의 KEY 표시가 뒤 오른쪽이다.</em></p>
+<div class="tw"><table>
+<thead><tr><th>핀</th><th>자리(셀 중심 기준)</th><th>신호</th><th>포스트</th></tr></thead>
+<tbody>
+<tr><td>FP1</td><td>(+6.45, +6.45) 뒤 오른쪽</td><td>FRONT_F</td><td>J1</td></tr>
+<tr><td>FP2</td><td>(−6.45, −6.45) 앞 왼쪽</td><td>FRONT_F</td><td>J1</td></tr>
+<tr><td>FP3</td><td>(−6.45, +6.45) 뒤 왼쪽</td><td>FRONT_S</td><td>J3</td></tr>
+<tr><td>FP4</td><td>(+6.45, −6.45) 앞 오른쪽</td><td>FRONT_S</td><td>J3</td></tr>
+<tr><td>MP1</td><td>(−10.4, −8.6) 앞 왼쪽 모서리</td><td>MID_F</td><td>J8</td></tr>
+<tr><td>MP2</td><td>(−8.6, −10.4) 앞 왼쪽 모서리</td><td>MID_S</td><td>J7</td></tr>
+</tbody></table></div>
+<ul>
+<li>FORCE 핀 2개(FP1, FP2)는 아래 판에서 J1으로 합쳐지고, SENSE 핀 2개(FP3, FP4)는 J3로 합쳐진다. 그래서 핀 하나가 안 닿아도 J1 ↔ J3는 이어진 것으로 나온다. 핀을 하나씩 보려면 0-2번처럼 패드를 가린다.</li>
+<li>중간 핀 자리는 3단자 웨이퍼의 중간 패드를 가정한 위치다.</li>
+<li>KEY 표시 방향은 사진에서 가정한 것이라 거울상일 수 있다. 앞 핀 4개는 네 방향 대칭이라 영향이 없다.</li>
+</ul>
+<p><a id="find"></a></p>
+<h2>0. 고칠 핀 찾기 (셀이나 더미 판을 넣은 채)</h2>
+<h3>0-1 포스트 사이 저항 (고리 저항)</h3>
+<p><a href="img/f03.png"><img alt="그림 3" src="img/f03.png" /></a></p>
+<p><em>그림 3. 셀을 넣고 뚜껑을 닫은 채 재는 두 곳. J1 ↔ J3는 앞면, J2 ↔ J4는 뒷면이다.</em></p>
+<ul>
+<li>셀(또는 더미 판)을 넣고 뚜껑을 닫는다. 빛을 가리고 멀티미터로 J1 ↔ J3와 J2 ↔ J4를 잰다. 리드끼리 맞댄 값은 빼고 읽는다.</li>
+<li>둘 다 1 Ω 아래면 접촉은 정상으로 본다(어림으로 잡은 기준이다). 셀을 넣었을 때는 셀 전극의 저항이 더해지므로 더미 판에서 잰 값과 견준다.</li>
+<li>J1 ↔ J3만 크거나 끊기면 뚜껑 핀이나 연결 핀 쪽이다. J2 ↔ J4가 크면 뒷핀 쪽이고, 그것은 이 페이지의 방법으로 고치지 못한다.</li>
+</ul>
+<h3>0-2 어느 핀인지: 더미 판에서 패드를 하나씩 가린다</h3>
+<ul>
+<li>더미 판 앞면 패드 4개는 판 위에서 하나로 이어져 있다. 패드 하나를 얇은 테이프로 가리고 뚜껑을 닫아 J1 ↔ J3를 본다. 네 번 한다.</li>
+</ul>
+<div class="tw"><table>
+<thead><tr><th>테이프로 가리는 패드</th><th>이어지면 닿은 핀</th><th>끊기면</th></tr></thead>
+<tbody>
+<tr><td>FP2 자리 (앞 왼쪽)</td><td>FP1</td><td>FP1이 안 닿는다 (또는 SENSE 핀 둘 다)</td></tr>
+<tr><td>FP1 자리 (뒤 오른쪽)</td><td>FP2</td><td>FP2가 안 닿는다 (또는 SENSE 핀 둘 다)</td></tr>
+<tr><td>FP4 자리 (앞 오른쪽)</td><td>FP3</td><td>FP3이 안 닿는다 (또는 FORCE 핀 둘 다)</td></tr>
+<tr><td>FP3 자리 (뒤 왼쪽)</td><td>FP4</td><td>FP4가 안 닿는다 (또는 FORCE 핀 둘 다)</td></tr>
+</tbody></table></div>
+<ul>
+<li>뒷핀도 같은 방법으로 볼 수 있다(뒷면 패드를 하나씩 가리고 J2 ↔ J4).</li>
+<li>더미 판에는 중간 패드가 없어 중간 핀은 이 방법으로 보지 못한다.</li>
+</ul>
+<h3>0-3 핀이 패드 어디에 닿는지: 펜 자국</h3>
+<ul>
+<li>더미 판 앞면 패드(Ø1.6) 4개에 펜을 칠한다. 판을 넣고 뚜껑을 닫았다가 연다.</li>
+<li>핀 끝 자국이 패드 안쪽에 찍혔는지 본다. 자국이 패드 가장자리에 걸리거나 밖에 있으면 그 핀을 고친다.</li>
+</ul>
+<h3>0-4 달린 핀이 곧은지: 블록에 내려 본다 (어림)</h3>
+<ul>
+<li>1번에서 고른 블록을 2-2, 2-3번처럼 포켓에 넣는다. 핀을 떼지 않은 뚜껑을 맞춤핀에 끼워 손나사 없이 내린다.</li>
+<li>핀 6개가 모두 구멍에 들어가 뚜껑이 핀의 턱에 얹히면, 핀은 포켓 기준으로 안내 구멍 틈 안에 있다(출력 뒤 한쪽 0.01 ~ 0.13으로 어림). 걸리는 핀이 고칠 핀이다.</li>
+<li>블록이 포켓에서 밀려 올라오면 핀 전체가 포켓과 어긋난 것이다.</li>
+</ul>
+<p><a id="pick"></a></p>
+<h2>1. 블록 고르기 (A ~ D)</h2>
+<p>네 블록은 안내 구멍 지름만 다르다: A 1.82, B 1.88, C 1.94, D 2.00(핀 몸통은 Ø1.50). PLA 세로 구멍은 0.25 ~ 0.30 작게 나오므로 어느 것이 맞는지는 핀을 넣어 봐야 안다.</p>
+<p><a href="img/f04.png"><img alt="그림 4" src="img/f04.png" /></a></p>
+<p><em>그림 4. 블록 A의 뚜껑 쪽 면(쓸 때 위). 안쪽 네 구멍이 앞 핀 자리, 모서리마다 두 구멍이 중간 핀 자리다. 구멍 배치가 네 방향 대칭이라 어느 방향으로 놓아도 맞는다.</em></p>
+<p><a href="img/f05.png"><img alt="그림 5" src="img/f05.png" /></a></p>
+<p><em>그림 5. 포켓 쪽 면(쓸 때 아래). 숫자 1 ~ 4가 A ~ D다. 홈 4개는 아래에서 올라온 뒷핀을 피하는 자리다.</em></p>
+<ol>
+<li>남는 핀 하나를 블록마다 앞 핀 구멍에 꼬리가 위로 가게 넣는다.</li>
+<li>핀이 제 무게로 끝까지 들어가는 블록만 남긴다. 끝까지 들어가면 핀의 턱이 블록 윗면에 거의 붙어 보인다(0.05 위).</li>
+<li>그 가운데 꼬리를 잡고 흔들었을 때 가장 덜 흔들리는 블록을 쓴다.</li>
+<li>고른 블록의 <strong>중간 핀 구멍에도</strong> 핀을 넣어 본다. 두 구멍 사이 벽이 얇아 그쪽이 좁게 나왔을 수 있다.</li>
+</ol>
+<ul>
+<li>넷 다 안 들어가면 쓰지 않는다. 구멍을 넓혀 다시 뽑는다. 깎아서 맞추지 않는다.</li>
+<li>구분: 포켓 쪽 면의 숫자 1 ~ 4(= A ~ D), 뚜껑 쪽 면의 점 개수, 옆면 홈 개수.</li>
+</ul>
+<p><a id="solder"></a></p>
+<h2>2. 다시 납땜 (2-1 ~ 2-8)</h2>
+<h3>2-1 뚜껑을 들어내고 고칠 핀을 뺀다</h3>
+<ul>
+<li>손나사 2개를 끝까지 풀어 빼고 뚜껑을 곧게 들어낸다. 셀이나 더미 판이 들어 있으면 꺼낸다.</li>
+<li>고칠 핀은 납을 녹여 뺀다. 휜 핀은 펴지 않고 새 핀으로 바꾼다.</li>
+<li>들어낸 뚜껑은 <strong>핀이 위를 향하게</strong> 내려놓는다. 핀 끝이 바닥에 닿게 두지 않는다.</li>
+</ul>
+<h3>2-2 블록을 포켓에 넣는다</h3>
+<p><a href="img/f06.png"><img alt="그림 6" src="img/f06.png" /></a></p>
+<p><em>그림 6. 블록을 포켓에 넣는다. 숫자가 있는 면이 아래다.</em></p>
+<ul>
+<li>블록을 <strong>숫자가 있는 면이 아래</strong>로 가게 포켓에 <strong>위에서 곧게</strong> 내려놓는다. 옆으로 밀어 넣지 않는다(포켓 쪽 홈에 뒷핀 끝이 들어온다).</li>
+<li>블록은 뒷핀에 닿지 않고 제 무게로 앉는다.</li>
+</ul>
+<h3>2-3 확인: 블록을 옆으로 밀어 본다</h3>
+<ul>
+<li><strong>거의 안 움직이면 정상</strong>이다.</li>
+<li>0.2 ~ 0.3쯤 덜컹거리면 블록의 계단이 포켓 벽 안으로 들어가지 않은 것이다. 쓰지 말고, 포켓 폭을 버니어로 재서 계단 폭을 바꿔 다시 뽑는다.</li>
+</ul>
+<h3>2-4 새 핀을 구멍에 세운다</h3>
+<p><a href="img/f07.png"><img alt="그림 7" src="img/f07.png" /></a></p>
+<p><em>그림 7. 핀을 꼬리가 위로 가게 세운다. 앞 핀은 안쪽 네 구멍, 중간 핀은 앞 왼쪽 모서리의 두 구멍이다.</em></p>
+<ul>
+<li>바꿀 자리에만 새 핀을 세운다. 바꾸지 않는 핀은 뚜껑에 달린 채 둔다(뚜껑을 내릴 때 제 구멍으로 들어간다. 걸리면 그 핀도 고칠 핀이다).</li>
+</ul>
+<h3>2-5 뚜껑을 맞춤핀에 끼워 내린다</h3>
+<p><a href="img/f08.png"><img alt="그림 8" src="img/f08.png" /></a></p>
+<p><em>그림 8. 블록을 넣고 뚜껑을 얹은 지그 전체. 뚜껑은 안이 보이도록 비쳐 보이게 그렸다.</em></p>
+<ul>
+<li>꼬리가 뚜껑 구멍으로 올라오는지 위에서 본다. 안 들어간 꼬리는 핀셋으로 밀어 넣는다.</li>
+<li>다 들어가면 뚜껑은 핀의 턱 6개 위에 얹힌다(블록 윗면에서 0.46 위).</li>
+</ul>
+<h3>2-6 손나사 2개를 건다: 뻑뻑해지면 멈춘다</h3>
+<ul>
+<li>손나사 2개를 끼워 번갈아 조인다. 머리가 뚜껑에 닿은 뒤 <strong>약 0.9바퀴</strong>에서 뚜껑이 블록에 닿아 뻑뻑해진다. <strong>거기서 멈춘다.</strong></li>
+<li>닿은 뒤 1/4바퀴 넘게 조이지 않는다. 이때 뚜껑은 평소 닫힘보다 1.3 ~ 1.6 높아 기둥에 닿지 않으므로, 더 조이면 뚜껑이 휜다.</li>
+</ul>
+<h3>2-7 뚜껑 윗면에서 꼬리를 납땜한다</h3>
+<p><a href="img/f09.png"><img alt="그림 9" src="img/f09.png" /></a></p>
+<p><em>그림 9. 뚜껑을 덮고 위에서 납땜한다. 십자 구멍 둘레에 올라온 꼬리가 납땜 자리다.</em></p>
+<ul>
+<li>한 곳에 3초 이내로 하고 한 곳씩 식힌다. 핀 몸통이 PLA 구멍 안에 있고 PLA는 60 °C 근처에서 무르다.</li>
+<li>MP1과 MP2는 윗면 패드 사이가 0.75라 납이 넘어가기 쉽다. 납을 조금만 쓰고 두 핀 사이를 본다.</li>
+</ul>
+<p><a href="img/f10.png"><img alt="그림 10" src="img/f10.png" /></a></p>
+<p><em>그림 10. 납땜할 때의 단면(앞 핀 FP1과 그 아래 뒷핀). 앞 핀은 0.46 눌려 턱이 뚜껑 아랫면에 붙고, 뒷핀은 홈 안에서 블록에 닿지 않는다.</em></p>
+<h3>2-8 손나사를 빼고 뚜껑을 곧게 들어 올린다</h3>
+<ul>
+<li>블록을 뺀다.</li>
+<li>고친 핀 끝이 다른 핀과 같은 높이로 곧게 아래를 향하는지 본다.</li>
+</ul>
+<p><a id="check"></a></p>
+<h2>3. 확인 (더미 판, 그다음 셀)</h2>
+<h3>3-1 뚜껑 판만 들고: 핀 끝과 나사 머리</h3>
+<div class="tw"><table>
+<thead><tr><th>재는 곳</th><th>정상</th></tr></thead>
+<tbody>
+<tr><td>FP1 ↔ LK2 나사 머리, FP2 ↔ LK4</td><td>도통 (FRONT_F)</td></tr>
+<tr><td>FP3 ↔ LK1, FP4 ↔ LK3</td><td>도통 (FRONT_S)</td></tr>
+<tr><td>MP1 ↔ LK5, MP2 ↔ LK6</td><td>도통 (MID_F, MID_S)</td></tr>
+<tr><td>MP1 ↔ MP2</td><td>끊김 (이어지면 납이 넘어간 것)</td></tr>
+<tr><td>FP1 ↔ FP2, FP3 ↔ FP4</td><td>끊김 (뚜껑 판만 있을 때. 아래 판에서 합쳐진다)</td></tr>
+</tbody></table></div>
+<h3>3-2 더미 판을 넣고 0번을 다시 한다</h3>
+<ul>
+<li>더미 판을 포켓에 넣고 뚜껑을 닫는다. 손나사를 번갈아 조여 뚜껑이 기둥 4개에 닿으면 멈춘다.</li>
+<li>0-3번의 펜 자국이 패드 안쪽에 찍히는지, 0-2번 네 번이 모두 이어지는지 본다.</li>
+<li>더미 판은 0.4라 웨이퍼(0.30)보다 앞 핀이 0.10 더 눌린다(계산 0.80, 행정 1.4 안).</li>
+</ul>
+<h3>3-3 눌림을 잴 때 (선택)</h3>
+<ul>
+<li>더미 판을 넣고 기둥 위에 뚜껑을 얹은 채 J1 ↔ J3 도통을 보면서, 뚜껑 한쪽 밑에 필러 게이지를 0.05씩 늘려 끼운다. 도통이 끊기는 두께가 그 핀의 눌림이다.</li>
+<li>웨이퍼일 때 목표는 0.55 ~ 0.85다. 더미 판에서 잰 값은 그보다 0.10 크게 나온다.</li>
+</ul>
+<h3>3-4 셀을 넣고</h3>
+<ul>
+<li>0-1번 저항을 다시 잰다. 그다음 전류-전압을 잰다.</li>
+<li>4선으로 잴 때는 SENSE 선을 J3, J4에 꽂고 측정기의 4선 설정을 켠다. 2선으로 잴 때는 J1, J2만 꽂고 4선 설정을 끈다.</li>
+</ul>
+<p><a id="dont"></a></p>
+<h2>하지 말 것</h2>
+<ul>
+<li>블록을 옆으로 밀어 넣지 않는다. 위에서 곧게 내려놓는다.</li>
+<li>손나사는 뻑뻑해진 뒤 1/4바퀴 넘게 조이지 않는다.</li>
+<li>한 자리를 3초 넘게 지지지 않는다. 한 곳씩 식힌다.</li>
+<li>휜 핀을 펴서 다시 쓰지 않는다.</li>
+<li>블록 구멍을 깎아 맞추지 않는다. 다시 뽑는다.</li>
+<li>셀이나 더미 판을 넣은 채 납땜하지 않는다.</li>
+<li>들어낸 뚜껑을 핀 끝이 바닥에 닿게 내려놓지 않는다.</li>
+</ul>
+<p><a id="limits"></a></p>
+<h2>계산값과 한계</h2>
+<div class="tw"><table>
+<thead><tr><th>항목</th><th>값</th><th>비고</th></tr></thead>
+<tbody>
+<tr><td>핀 위치 오차</td><td>블록 없이 최악 0.84, 제곱합 0.34 → 블록을 쓰면 최악 0.54, 제곱합 0.19</td><td>패드 반지름 0.8. 블록 쪽 세 항(안내 구멍 틈 0.06, 구멍 위치 0.05, 블록 중심 맞춤 0.07)은 가정값</td></tr>
+<tr><td>블록 옆 놀음(한쪽)</td><td>0.02 ~ 0.07</td><td>포켓 24.95 ~ 25.20, 벽이 3층으로 뽑힌 경우. 2층이면 최대 0.12</td></tr>
+<tr><td>포켓에 앉는 조건</td><td>포켓 실제 폭 24.90 ~ 25.25</td><td>포켓 쪽 계단 7층(층 0.16, 한쪽 0.05씩)</td></tr>
+<tr><td>뒷핀 끝과 홈 천장 사이</td><td>0.34 ~ 0.82</td><td>핀이 0.15 길어도 0.19 이상</td></tr>
+<tr><td>납땜 때 앞·중간 핀 눌림</td><td>0.46</td><td>행정 1.4 안</td></tr>
+<tr><td>납땜 때 뚜껑 높이</td><td>닫힘보다 1.31 ~ 1.63 위</td><td>1.79면 블록이 안 들어간 것이다(벽이 한 층 높게 뽑혔으면 정상 자리도 1.79)</td></tr>
+<tr><td>부품 간섭</td><td>0건</td><td>CAD, 부품 67개, 블록 A ~ D</td></tr>
+<tr><td>얇은 곳</td><td>앞 핀 끝 받침 막 0.48, 중간 핀 구멍 사이 0.73 / 0.67 / 0.61 / 0.55 (A ~ D)</td><td>출력 경로에서 벽이 인쇄되는 것은 확인함</td></tr>
+</tbody></table></div>
+<ul>
+<li>포켓의 실제 폭과 벽 높이는 잰 적이 없다. 놀음 값은 0.16 층으로 어림한 계산이다.</li>
+<li>블록은 몸체 r2c-30의 포켓에 맞춘 것이다. 몸체를 바꾸면 다시 맞춰 본다.</li>
+<li>세워 둔 핀은 조금 기울 수 있어 B ~ D에서는 2-5번에서 핀셋이 필요할 수 있다.</li>
+<li>블록 출력: 0.16 층, 벽 4, 채움 40 %, 지지대 없음, PLA 검정, 뚜껑 쪽 면이 판에 닿게. 네 개 한 판 14.4 g.</li>
+</ul>
+<p><a id="src"></a></p>
+<h2>근거와 파일</h2>
+<ul>
+<li>블록 설계와 검사: <code>build_pin_guide_261228.py</code>, <code>pin_guide_261228_check.json</code>(CAD), <code>verify_stl_pin_guide_261228.py</code>(STL을 층마다 잘라 다시 잰 값, 불일치 0건)</li>
+<li>출력 확인(12/29): <code>slice_pin_guide_261229.py</code>, <code>check_gcode_pin_guide_261229.py</code></li>
+<li>핀 자리, 포스트 이름, 확인 방법: <a href="../t2p-assembly/">T2P-L3 조립 순서</a>의 스프링 핀 절과 6번, 8번, 17번, 18번</li>
+<li>이 페이지: <code>build_t2p_repair_page_261230.py</code></li>
+</ul>
+</main></body></html>
