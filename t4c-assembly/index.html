@@ -8,13 +8,94 @@ em{color:#555;font-size:.92rem}
 a{color:#0b57d0}code{background:#f1f3f5;padding:1px 4px;border-radius:3px;font-size:.9em}
 @media (prefers-color-scheme:dark){body{background:#16181b;color:#e6e6e6}h2{border-color:#bbb}h3,th,code{background:#262a2f}th,td{border-color:#444}em{color:#aaa}a{color:#8ab4f8}img{border-color:#444}}</style></head><body><main>
 <h1>탠덤 4셀 지그 T4C 조립 순서 (2026-12-03)</h1>
+<p><a id="a-r4t"></a></p>
+<div style="border:2px solid #b3261e;padding:8px 12px;margin:12px 0">
+<p><strong>몸체 r4T로 조립할 때는 이 칸을 먼저 본다 (2026-12-30 추가).</strong> 아래 본문과 그림 1–16은 12/03에 쓴 그대로이고 12/01 설계를 따른다. 12/27에 출력한 몸체 r4T는 뚜껑을 5.4 mm 더 높은 곳에서 받치고, 뚜껑 쪽에만 긴 핀을 쓴다. 두 판 사이를 넓혀 바람이 지나가게 하려는 판이다(실제 공기 흐름은 확인하지 않았다). r4T도 아직 조립해 보지 않았다. 표의 r4T 숫자는 12/25 CAD 검사값이다. r4T 모양은 이 칸 끝의 그림 A·B에 있다.</p>
+<table style="min-width:0;width:100%">
+<thead>
+<tr>
+<th>항목</th>
+<th>본문 (12/01 설계)</th>
+<th>r4T</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>몸체 (mm)</td>
+<td>86.8 × 86.8 × 8.15</td>
+<td>86.8 × 86.8 × 13.56</td>
+</tr>
+<tr>
+<td>뚜껑이 멈추는 높이 z</td>
+<td>8.15</td>
+<td>13.556 (0.16 mm 층으로 뽑으면 13.48 예상)</td>
+</tr>
+<tr>
+<td>뚜껑 앞 핀 16개</td>
+<td>Mill-Max 0906-1</td>
+<td>긴 핀 Mill-Max 0908-7, 길이 9.9 mm</td>
+</tr>
+<tr>
+<td>뒷핀 16개, 연결 핀 8개</td>
+<td>Mill-Max 0906-1</td>
+<td>같다</td>
+</tr>
+<tr>
+<td>연결 기둥 8개</td>
+<td>암-암 4 mm(R30-1000402) + 와셔 SPWF3 + 나사 SCB3-6</td>
+<td>수-암 10 mm(R30-3001002) + 너트 SLBNR3. <strong>와셔 없음</strong></td>
+</tr>
+<tr>
+<td>가운데 조임</td>
+<td>바닥판 밑에서 올린 외육각 볼트 M3 × 20 + 출력 손잡이</td>
+<td>위에서 끼우는 노브 NOOSF3-14 + 몸체 밑면 가운데의 너트 SLBNR3</td>
+</tr>
+<tr>
+<td>눌림: 뒷핀 / 앞 핀 / 연결 핀</td>
+<td>0.55 / 0.60 / 0.85</td>
+<td>0.55 / 0.60 / 0.94</td>
+</tr>
+<tr>
+<td>뚜껑을 드는 높이</td>
+<td>4.9 mm 이상</td>
+<td>4.4 mm 이상</td>
+</tr>
+<tr>
+<td>너트 SLBNR3</td>
+<td>9개</td>
+<td>17개</td>
+</tr>
+<tr>
+<td>앞 빛(뚜껑 십자 창), 45°에서</td>
+<td>평균 81.0 %</td>
+<td>평균 28.5 %. 수직(0°)은 둘 다 100 %</td>
+</tr>
+</tbody>
+</table>
+<p>빛 값은 r4T 검사에서 두 설계를 같은 방법으로 다시 계산한 것이다. 본문 표의 81.5 %와 0.5 다른 까닭은 확인하지 않았다.</p>
+<ul>
+<li><strong>기둥과 뚜껑 사이에 와셔를 넣지 않는다.</strong> 본문 6번처럼 SPWF3 한 장을 넣으면 연결 핀 눌림이 0.94에서 1.44가 되어 핀 행정 1.40을 넘는다(계산).</li>
+<li><strong>핀을 납땜하기 전에 몸체부터 잰다.</strong> 기둥 5개 윗면 높이 13.45 이상이고 다섯 곳 차이 0.10 이하, 받침 턱 3.99 이하, 둘의 차 9.70 이하. 벗어나면 납땜하지 않는다. 12/27 출력물은 아직 재지 않았다.</li>
+<li><strong>연결 기둥:</strong> 수나사를 뚜껑 아랫면에서 위로 끼우고, 뚜껑 윗면에서 너트 SLBNR3로 조인다.</li>
+<li><strong>가운데 너트:</strong> 몸체를 아래 판에 얹기 전에 몸체 밑면 가운데 육각 자리에 넣는다. 얹은 뒤에는 넣을 수 없다. 12/01의 출력 손잡이와 외육각 볼트 M3 × 20은 쓰지 않는다(볼트 끝 z 13.0이 뚜껑 윗면 z 15.16보다 낮다).</li>
+<li><strong>노브가 없으면:</strong> 렌치볼트 SCB3-25에 와셔 SPWF3 한 장을 끼워 뚜껑 위에서 넣고, 너트는 바닥판 밑면 가운데 자리에 넣는다. CAD에서 간섭이 없었다.</li>
+<li><strong>뚜껑 판:</strong> 앞 핀을 납땜하지 않은 새 장에 긴 핀을 단다. 핀이 길어 기울면 끝이 많이 벗어나므로 곧게 세운다.</li>
+<li><strong>조이기 전 확인:</strong> 웨이퍼 없이 뚜껑을 한 번 내려 기둥 5곳에 틈이 없는지, 연결 8곳이 통하는지 본다. 뚜껑이 떠 있으면 연결 핀이 끝까지 눌린 것일 수 있으니 조이지 않는다.</li>
+<li><strong>본문에서 달라지는 단계:</strong> 0번(손잡이는 뽑지 않는다), 5번(앞 핀), 6번(기둥), 8번(몸체 치수), 9번·11번(가운데 볼트와 너트), 14번·15번(뚜껑과 손잡이), 웨이퍼 바꾸기(드는 높이). 1–4번, 7번, 10번, 12번, 13번, 16번은 그대로다.</li>
+<li>돌려 볼 수 있는 r4T 모델: <a href="https://donghyeonlee98.github.io/jig-3d/t4c_r4t.html">T4C r4T 3D 페이지</a></li>
+</ul>
+<p><img alt="그림 A" src="img/x01.png" style="width:100%;max-width:620px" /></p>
+<p><em>그림 A. r4T 몸체. 모서리 4곳과 가운데에 기둥 5개가 솟아 있고, 뚜껑은 이 기둥 윗면에 닿아 멈춘다. 12/01 몸체는 윗면 전체가 평평하다(그림 10).</em></p>
+<p><img alt="그림 B" src="img/x02.png" /></p>
+<p><em>그림 B. r4T 단면(자리 1·2의 핀 줄). 웨이퍼 윗면에서 뚜껑 밑면까지 9.31 mm다. 바닥판, 아래 판, 뒷핀은 12/01 설계와 같다.</em></p>
+</div>
 <blockquote>
 <p>이 문서는 KIER 탠덤 웨이퍼 4장을 한 번에 누르는 <strong>탠덤 4셀 지그 T4C</strong>(아래 판 O9C_T4C_LOW + 뚜껑 판 O9C_T4C_LID 한 장 + 출력 몸체·바닥판·손잡이)의 조립 순서다. 1셀 지그 T2P-L3 조립 순서(<a href="https://donghyeonlee98.github.io/o9c-jig-3d/t2p-assembly/">페이지</a>)와 같은 방식으로 썼다.</p>
 </blockquote>
 <div style="border:2px solid #b3261e;padding:8px 12px;margin:12px 0">
 <p><strong>아직 한 번도 조립해 보지 않았다.</strong> 기판(Y54·Y55·Y56)은 12/01에 왔고, 몸체·바닥판·손잡이는 아직 출력하지 않았다. 숫자는 12/01 CAD(<code>build_t4c_cad_261201.py</code>)와 설계 문서에서 가져왔다. 몸체는 12/01에 T2P r2c-30에서 확인된 방식으로 0.20 낮췄다(뒷핀 눌림 0.35 → 0.55). 새로 계산한 값은 '(계산)', 자료에서 확인하지 못한 값은 '미확인'이라고 적었다.</p>
 </div>
-<p>바로 가기: <a href="#a-overview">한눈에 보기</a> · <a href="#a-parts">부품 목록</a> · <a href="#a-pins">스프링 핀 40개</a> · <a href="#a-stack">쌓이는 높이</a> · <a href="#a-tools">공구</a> · <a href="#a-axes">방향 약속</a> · <a href="#s-first">0. 받으면 먼저</a> · <a href="#s-lower">1. 아래 판</a> · <a href="#s-lid">2. 뚜껑 판</a> · <a href="#s-body">3. 바닥판과 몸체</a> · <a href="#s-sample">4. 웨이퍼와 뚜껑</a> · <a href="#s-disassembly">분해</a> · <a href="#s-ops">쓸 때 주의</a> · <a href="#s-measure">조립 전 실측</a> · <a href="#s-assumed">가정</a> · <a href="#s-conflict">어긋난 곳</a> · <a href="#s-src">근거</a></p>
+<p>바로 가기: <a href="#a-r4t">r4T 몸체로 조립할 때</a> · <a href="#a-overview">한눈에 보기</a> · <a href="#a-parts">부품 목록</a> · <a href="#a-pins">스프링 핀 40개</a> · <a href="#a-stack">쌓이는 높이</a> · <a href="#a-tools">공구</a> · <a href="#a-axes">방향 약속</a> · <a href="#s-first">0. 받으면 먼저</a> · <a href="#s-lower">1. 아래 판</a> · <a href="#s-lid">2. 뚜껑 판</a> · <a href="#s-body">3. 바닥판과 몸체</a> · <a href="#s-sample">4. 웨이퍼와 뚜껑</a> · <a href="#s-disassembly">분해</a> · <a href="#s-ops">쓸 때 주의</a> · <a href="#s-measure">조립 전 실측</a> · <a href="#s-assumed">가정</a> · <a href="#s-conflict">어긋난 곳</a> · <a href="#s-src">근거</a></p>
 <p><a id="a-overview"></a></p>
 <h2>한눈에 보기</h2>
 <p><strong>이 지그가 하는 일.</strong> KIER 탠덤 웨이퍼(25 × 25 × 0.30 mm) 4장을 2 × 2(간격 31 mm)로 몸체 주머니에 넣는다. 뚜껑 PCB 한 장을 맞춤핀 2개에 맞춰 내리고 가운데 손잡이 하나로 조인다. 웨이퍼마다 뒷면은 아래 판의 스프링 핀 4개, 앞면은 뚜껑의 스프링 핀 4개가 누른다. 앞면 신호는 뚜껑 → 황동 기둥 → 연결 핀을 거쳐 아래 판으로 내려와 앞쪽 바나나 포스트 16개(자리마다 F+ F− S+ S−)로 나간다. 뚜껑이 몸체 윗면에 닿으면 멈추므로 접촉 힘은 눌림 양으로 정해진다.</p>
